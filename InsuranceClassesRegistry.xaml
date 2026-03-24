@@ -1,0 +1,236 @@
+<Window x:Class="InsuranceClassesRegistry"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Insurance Classes List" 
+        Height="629" Width="1321"
+        MinHeight="643" MinWidth="1027"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="BorderBrush" Value="Gray"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="3"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="4,0"/>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="AlternationCount" Value="2"/>
+            <Setter Property="GridLinesVisibility" Value="All"/>
+            <Setter Property="HeadersVisibility" Value="All"/>
+        </Style>
+        <Style TargetType="DataGridRow">
+            <Style.Triggers>
+                <Trigger Property="AlternationIndex" Value="1">
+                    <Setter Property="Background" Value="#F0E68C"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    
+    <TabControl Name="TabControl1">
+        <!-- Tab 1: Insurance Classes -->
+        <TabItem Header="Insurance Classes">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- GroupBox1: Class Details -->
+                <GroupBox Header="Class Details" Grid.Row="0" Margin="0,0,0,10">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="270"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <Label Content="Insurance Type" Grid.Column="0"/>
+                        <TextBox Name="txtInsuranceClass" Grid.Column="1" Margin="5"/>
+                        
+                        <Label Content="Abbreviation" Grid.Column="2" Margin="50,0,0,0"/>
+                        <TextBox Name="txtAbbreviation" Grid.Column="3" Margin="5"/>
+                    </Grid>
+                </GroupBox>
+
+                <!-- Buttons -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,5">
+                    <Button Name="btnSave" Width="100" Height="39">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="pack://application:,,,/Resources/save.png" Width="16" Height="16" Margin="0,0,5,0" />
+                            <TextBlock Text="Save"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Name="btnClear" Width="100" Height="39">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="pack://application:,,,/Resources/clear.png" Width="16" Height="16" Margin="0,0,5,0" />
+                            <TextBlock Text="Clear"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- ToolStrip1 -->
+                <ToolBarTray Grid.Row="2" Margin="0,10,0,5">
+                    <ToolBar>
+                        <Label Content="Insurance Classes" FontWeight="Bold"/>
+                        <Separator/>
+                        <Button Name="ToolStripButton1">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Refresh" Margin="0,0,5,0"/>
+                                <Image Source="pack://application:,,,/Resources/refresh_16x16.png" Width="16" Height="16"/>
+                            </StackPanel>
+                        </Button>
+                    </ToolBar>
+                </ToolBarTray>
+
+                <!-- DataGrid: Insurance Classes -->
+                <DataGrid Name="GridInsuranceClasses" Grid.Row="3" Margin="0,5,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextBoxColumn Header="SNo" Binding="{Binding SNo}" Visibility="Collapsed"/>
+                        <DataGridTextBoxColumn Header="Insurance Type" Binding="{Binding ClassOfInsurance}" Width="250">
+                            <DataGridTextBoxColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextBoxColumn.ElementStyle>
+                        </DataGridTextBoxColumn>
+                        <DataGridTextBoxColumn Header="Abbreviation" Binding="{Binding Abbreviation}" Width="100">
+                            <DataGridTextBoxColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextBoxColumn.ElementStyle>
+                        </DataGridTextBoxColumn>
+                        <DataGridTemplateColumn Header="Update" Width="75">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Update" Tag="{Binding SNo}" Click="btnUpdate_Click"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Delete" Width="75">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Delete" Tag="{Binding SNo}" Click="btnDelete_Click"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <!-- Tab 2: Line of Businesses -->
+        <TabItem Header="Line of Businesses">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- GroupBox2: Lines of Business Details -->
+                <GroupBox Header="Lines of Business Details" Grid.Row="0" Margin="0,0,0,10">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="270"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="268"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <Label Content="Insurance Type" Grid.Column="0"/>
+                        <ComboBox Name="CombClass" Grid.Column="1" Margin="5" Height="24"/>
+                        
+                        <Label Content="Business Type" Grid.Column="2" Margin="20,0,0,0"/>
+                        <TextBox Name="txtLineOfBusiness" Grid.Column="3" Margin="5"/>
+                        
+                        <Label Content="Abbreviation" Grid.Column="4" Margin="20,0,0,0"/>
+                        <TextBox Name="txtAbb" Grid.Column="5" Margin="5" TextAlignment="Center"/>
+                    </Grid>
+                </GroupBox>
+
+                <!-- Buttons -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,5">
+                    <Button Name="Button1" Width="113" Height="37">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="pack://application:,,,/Resources/save.png" Width="16" Height="16" Margin="0,0,5,0" />
+                            <TextBlock Text="Save"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Name="btnClearLines" Width="113" Height="37">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="pack://application:,,,/Resources/clear.png" Width="16" Height="16" Margin="0,0,5,0" />
+                            <TextBlock Text="Clear"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- ToolStrip2 -->
+                <ToolBarTray Grid.Row="2" Margin="0,10,0,5">
+                    <ToolBar>
+                        <Label Content="Business Type" FontWeight="Bold"/>
+                        <Separator/>
+                        <Button Name="ToolStripButton2">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Refresh" Margin="0,0,5,0"/>
+                                <Image Source="pack://application:,,,/Resources/refresh_16x16.png" Width="16" Height="16"/>
+                            </StackPanel>
+                        </Button>
+                    </ToolBar>
+                </ToolBarTray>
+
+                <!-- DataGrid: Lines of Business -->
+                <DataGrid Name="GridLines" Grid.Row="3" Margin="0,5,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextBoxColumn Header="SNo" Binding="{Binding SNo}" Visibility="Collapsed"/>
+                        <DataGridTextBoxColumn Header="Insurance Type" Binding="{Binding InsuranceType}" Width="150" IsReadOnly="True">
+                            <DataGridTextBoxColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextBoxColumn.ElementStyle>
+                        </DataGridTextBoxColumn>
+                        <DataGridTextBoxColumn Header="Business Type" Binding="{Binding BusinessType}" Width="300"/>
+                        <DataGridTextBoxColumn Header="Abbreviation" Binding="{Binding Abbreviation}" Width="100"/>
+                        <DataGridTemplateColumn Header="Update" Width="75">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Update" Tag="{Binding SNo}" Click="btnLineUpdate_Click"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Delete" Width="75">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Delete" Tag="{Binding SNo}" Click="btnLineDelete_Click"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</Window>
